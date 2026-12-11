@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.tecnofix.controller.FormularioController"
+      spacing="12" prefWidth="540" styleClass="form-pane">
+    <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+
+    <Label fx:id="lblTituloFormulario" text="Orden de Reparación" styleClass="titulo-seccion"/>
+
+    <TitledPane text="1. Datos del Cliente" collapsible="false">
+        <GridPane hgap="10" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="150"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Cliente registrado:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbCliente" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <CheckBox fx:id="chkNuevoCliente" text="Registrar cliente nuevo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="RUT:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtRutCliente" promptText="12345678-5" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Nombre completo:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtNombreCliente" promptText="Nombre y Apellido" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Teléfono (9 dígitos):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtTelefonoCliente" promptText="912345678" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        </GridPane>
+    </TitledPane>
+
+    <TitledPane text="2. Datos Generales de la Orden" collapsible="false">
+        <GridPane hgap="10" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="150"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Tipo de equipo:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbTipoEquipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Código (TEC-0000):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCodigo" promptText="TEC-1001" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Falla reportada:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtFalla" promptText="Descripción de la falla" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Costo base ($10k-$30k):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCostoBase" promptText="15000" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Estado:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbEstado" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+            <CheckBox fx:id="chkUrgente" text="Atención urgente (+$12.000)" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        </GridPane>
+    </TitledPane>
+
+    <HBox spacing="12">
+        <TitledPane text="3A. Smartphone" collapsible="false" HBox.hgrow="ALWAYS">
+            <VBox spacing="8">
+                <Label text="Sistema operativo:"/>
+                <ComboBox fx:id="cbSistemaOperativo" maxWidth="Infinity"/>
+                <CheckBox fx:id="chkCambioPantalla" text="Requiere cambio de pantalla"/>
+            </VBox>
+        </TitledPane>
+
+        <TitledPane text="3B. Notebook" collapsible="false" HBox.hgrow="ALWAYS">
+            <VBox spacing="8">
+                <Label text="Almacenamiento (GB):"/>
+                <TextField fx:id="txtAlmacenamiento" promptText="128 - 4096"/>
+                <Label text="Tipo de mantención:"/>
+                <ComboBox fx:id="cbTipoMantencion" maxWidth="Infinity"/>
+            </VBox>
+        </TitledPane>
+    </HBox>
+
+    <Label fx:id="lblMensajeForm" text="" maxWidth="Infinity" wrapText="true" styleClass="mensaje-bar"/>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar" styleClass="btn-secundario"/>
+        <Button text="Guardar Orden" onAction="#onGuardar" styleClass="btn-primario"/>
+    </HBox>
+</VBox>
