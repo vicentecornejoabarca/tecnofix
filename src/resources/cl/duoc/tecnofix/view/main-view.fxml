@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.tecnofix.controller.MainController"
+            prefWidth="980" prefHeight="620" styleClass="root-pane">
+
+    <top>
+        <VBox spacing="10" styleClass="header-box">
+            <padding><Insets top="16" right="20" bottom="14" left="20"/></padding>
+            <Label text="TecnoFix - Gestión de Órdenes de Reparación" styleClass="titulo-principal"/>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Buscar (código o cliente):" styleClass="label-claro"/>
+                <TextField fx:id="txtBuscar" promptText="Ej: TEC-1001 o RUT/Nombre..." prefWidth="280"/>
+                <Label text="Tipo:" styleClass="label-claro"/>
+                <ComboBox fx:id="cbFiltroTipo" prefWidth="150"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nueva Orden" onAction="#onNuevaOrden" styleClass="btn-primario"/>
+                <Button text="Editar" onAction="#onEditarOrden" styleClass="btn-secundario"/>
+                <Button text="Eliminar" onAction="#onEliminarOrden" styleClass="btn-peligro"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="14" right="20" bottom="10" left="20"/></padding>
+            <TableView fx:id="tablaOrdenes" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="95"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="105"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="210"/>
+                    <TableColumn fx:id="colFalla" text="Falla Reportada" prefWidth="200"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="115"/>
+                    <TableColumn fx:id="colUrgente" text="Urgente" prefWidth="70"/>
+                    <TableColumn fx:id="colCostoTotal" text="Costo Total" prefWidth="105"/>
+                </columns>
+            </TableView>
+            <HBox spacing="25" alignment="CENTER_RIGHT" styleClass="panel-resumen">
+                <Label fx:id="lblTotalOrdenes" text="Órdenes visibles: 0" styleClass="indicador-texto"/>
+                <Label fx:id="lblSumaTotal" text="Total estimado: $0" styleClass="indicador-texto"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox>
+            <padding><Insets top="6" right="20" bottom="14" left="20"/></padding>
+            <Label fx:id="lblMensaje" text="Listo." maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="mensaje-bar"/>
+        </HBox>
+    </bottom>
+</BorderPane>
